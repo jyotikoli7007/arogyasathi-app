@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ArogyaSathi Healthcare Design System
+All colors MUST be HSL for consistency and theming.
+*/
+
+@layer base {
+  :root {
+    /* Healthcare Color Palette */
+    --background: 210 20% 98%; /* Off-white #F9FAFB */
+    --foreground: 210 11% 15%; /* Dark gray for text */
+
+    --card: 0 0% 100%; /* Pure white for cards */
+    --card-foreground: 210 11% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 15%;
+
+    /* Primary: Teal Green for trust and health */
+    --primary: 147 64% 42%; /* #2BAE66 */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 147 64% 55%;
+    --primary-dark: 147 64% 35%;
+
+    /* Secondary: Light Coral for emergency/women's health */
+    --secondary: 0 100% 71%; /* #FF6B6B */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 0 100% 80%;
+
+    /* Accent Colors */
+    --accent-blue: 218 100% 66%; /* #4D96FF */
+    --accent-yellow: 48 100% 62%; /* #FFD93D */
+    --accent-purple: 280 64% 75%; /* For women's health */
+
+    /* Muted tones */
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 11% 45%;
+
+    /* Interactive states */
+    --border: 210 20% 90%;
+    --input: 210 20% 95%;
+    --ring: 147 64% 42%;
+
+    /* Emergency/Alert */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(147, 64%, 42%), hsl(147, 64%, 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(0, 100%, 71%), hsl(0, 100%, 80%));
+    --gradient-subtle: linear-gradient(180deg, hsl(210, 20%, 98%), hsl(210, 20%, 95%));
+    --gradient-women: linear-gradient(135deg, hsl(280, 64%, 75%), hsl(320, 64%, 75%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(147, 64%, 42%, 0.1);
+    --shadow-card: 0 8px 30px -8px hsl(210, 11%, 15%, 0.1);
+    --shadow-emergency: 0 8px 30px -8px hsl(0, 84%, 60%, 0.2);
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  /* Button Variants */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-secondary to-secondary-light text-secondary-foreground px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  .btn-emergency {
+    @apply bg-destructive text-destructive-foreground px-6 py-4 rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  /* Card Styles */
+  .card-health {
+    @apply bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+  
+  .card-remedy {
+    @apply bg-card border border-border rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-102;
+  }
+  
+  .card-women {
+    @apply bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+  
+  /* Chat Styles */
+  .chat-bubble-user {
+    @apply bg-gradient-to-br from-primary to-primary-light text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-3 max-w-xs ml-auto shadow-sm;
+  }
+  
+  .chat-bubble-bot {
+    @apply bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3 max-w-xs mr-auto shadow-sm;
+  }
+  
+  /* Animations */
+  .fade-in {
+    @apply animate-in fade-in-0 duration-300;
+  }
+  
+  .slide-up {
+    @apply animate-in slide-in-from-bottom-4 duration-300;
+  }
+  
+  .typing-dots::after {
+    content: '';
+    animation: typing 1.4s infinite;
+  }
+}
+
+@keyframes typing {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
